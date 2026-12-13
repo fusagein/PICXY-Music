@@ -38,10 +38,13 @@ object ArtworkCache {
         } catch (_: Exception) {
             null
         } ?: try {
-            MediaMetadataRetriever().use { mmr ->
+            val mmr = MediaMetadataRetriever()
+            try {
                 mmr.setDataSource(context, track.contentUri)
                 val bytes = mmr.embeddedPicture
                 if (bytes != null) BitmapFactory.decodeByteArray(bytes, 0, bytes.size) else null
+            } finally {
+                runCatching { mmr.release() }
             }
         } catch (_: Exception) {
             null
