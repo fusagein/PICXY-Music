@@ -1,0 +1,3 @@
+-keepattributes *Annotation*
+-dontwarn kotlin.annotations.**
+-keep class androidx.media3.** { *; }
