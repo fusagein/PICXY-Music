@@ -59,6 +59,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.kyant.backdrop.Backdrop
+import com.kyant.backdrop.drawBackdrop
+import com.kyant.backdrop.effects.blur
+import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.vibrancy
 import com.picxy.music.R
 import com.picxy.music.data.ArtworkCache
 import com.picxy.music.data.AudioTrack
@@ -208,16 +213,35 @@ fun MiniPlayerBar(
     onOpenNowPlaying: () -> Unit,
     onPlayPause: () -> Unit,
     onNext: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    glassBackdrop: Backdrop? = null
 ) {
-    Column(
-        modifier = modifier
+    val glassShape = RoundedCornerShape(20.dp)
+    val containerModifier = if (glassBackdrop != null) {
+        modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .drawBackdrop(
+                backdrop = glassBackdrop,
+                shape = { glassShape },
+                effects = {
+                    vibrancy()
+                    blur(6f.dp.toPx())
+                    lens(14f.dp.toPx(), 26f.dp.toPx())
+                },
+                onDrawSurface = { drawRect(PicxyColors.SurfaceElevated.copy(alpha = 0.6f)) }
+            )
+            .clip(glassShape)
+    } else {
+        modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .clip(glassShape)
             .background(PicxyColors.SurfaceElevated)
-            .border(1.dp, PicxyColors.SubtleBorder, RoundedCornerShape(20.dp))
-            .clickable { onOpenNowPlaying() }
+            .border(1.dp, PicxyColors.SubtleBorder, glassShape)
+    }
+    Column(
+        modifier = containerModifier.clickable { onOpenNowPlaying() }
     ) {
         Row(
             modifier = Modifier

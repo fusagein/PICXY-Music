@@ -45,6 +45,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.picxy.music.R
 import com.picxy.music.data.AudioTrack
 import com.picxy.music.data.CustomPlaylist
@@ -105,9 +107,15 @@ fun MusicHomeScreen(
     val artists = remember(tracks) { tracks.groupBy { it.artist }.toSortedMap(String.CASE_INSENSITIVE_ORDER) }
     val folders = remember(tracks) { tracks.groupBy { it.folderName }.toSortedMap(String.CASE_INSENSITIVE_ORDER) }
 
+    Box(modifier = Modifier.fillMaxSize()) {
+        val glassBackdrop = rememberLayerBackdrop {
+            drawRect(PicxyColors.PureBlack)
+            drawContent()
+        }
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .layerBackdrop(glassBackdrop)
             .background(PicxyColors.PureBlack)
             .statusBarsPadding()
             .navigationBarsPadding()
@@ -382,20 +390,24 @@ fun MusicHomeScreen(
                 }
             }
 
-            // Docked Floating Mini-Player
-            val activeTrack = player.currentTrack
-            if (activeTrack != null) {
-                val frac = if (player.durationMs > 0L) player.positionMs.toFloat() / player.durationMs.toFloat() else 0f
-                MiniPlayerBar(
-                    track = activeTrack,
-                    isPlaying = player.isPlaying,
-                    progressFraction = frac,
-                    monochrome = settings.monochromeArtwork,
-                    onOpenNowPlaying = onOpenNowPlaying,
-                    onPlayPause = { player.togglePlayPause() },
-                    onNext = { player.skipNext() }
-                )
-            }
+        }
+    }
+
+        // Docked Floating Mini-Player (Liquid Glass overlay)
+        val activeTrack = player.currentTrack
+        if (activeTrack != null) {
+            val frac = if (player.durationMs > 0L) player.positionMs.toFloat() / player.durationMs.toFloat() else 0f
+            MiniPlayerBar(
+                track = activeTrack,
+                isPlaying = player.isPlaying,
+                progressFraction = frac,
+                monochrome = settings.monochromeArtwork,
+                onOpenNowPlaying = onOpenNowPlaying,
+                onPlayPause = { player.togglePlayPause() },
+                onNext = { player.skipNext() },
+                modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding(),
+                glassBackdrop = glassBackdrop
+            )
         }
     }
 
