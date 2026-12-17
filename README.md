@@ -23,3 +23,21 @@ Part of the **PICXY Suite** (`Media`) — a 100% native minimalist Android music
 | Primary White | `#F4F4F0` |
 | Secondary White | `#EDEDE8` |
 | Soft White | `#E3E3DC` |
+
+## 🏗 Architecture
+Media3 (ExoPlayer) playback service + Compose library UI; pure playlist/format logic in `MusicLogic` (unit-tested).
+
+> **Manifest note:** the playback service declares `exported="true"` — this is required by Android for the `MediaSessionService` intent-filter; it exposes only the media session (play/pause/next/previous), never file paths or user data.
+
+## 🔐 Permissions
+- `android.permission.READ_MEDIA_AUDIO`
+- `android.permission.POST_NOTIFICATIONS`
+- `android.permission.FOREGROUND_SERVICE`
+- `android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK`
+- `android.permission.WAKE_LOCK`
+
+All permissions are requested at runtime with an explanation; nothing is uploaded — every operation is local to the device.
+
+## ✅ Testing
+- `./gradlew testDebugUnitTest` — playlist and format helpers — pure JVM, no device needed.
+- CI on every push: debug + release assemble, `bundleRelease`, non-blocking osv-scanner dependency report, and SHA-256 checksums published with the GitHub release.
