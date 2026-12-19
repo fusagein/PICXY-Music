@@ -69,6 +69,7 @@ import com.picxy.music.data.ArtworkCache
 import com.picxy.music.data.AudioTrack
 import com.picxy.music.playback.AudioFxManager
 import com.picxy.music.ui.theme.PicxyColors
+import com.picxy.music.ui.glass.GlassToggle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -142,26 +143,11 @@ fun MusicIconButton(
 
 @Composable
 fun MusicToggle(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
-    val haptic = LocalHapticFeedback.current
-    val hapticsOn = LocalMusicHaptics.current
-    val track by animateColorAsState(if (checked) PicxyColors.PureWhite else PicxyColors.SurfaceElevated, tween(200), label = "mt")
-    val thumb by animateColorAsState(if (checked) PicxyColors.PureBlack else PicxyColors.TextSecondary, tween(200), label = "mth")
-    val off by animateDpAsState(if (checked) 22.dp else 3.dp, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium), label = "mo")
-
-    Box(
-        modifier = Modifier
-            .size(48.dp, 28.dp)
-            .clip(CircleShape)
-            .background(track)
-            .border(1.dp, if (checked) PicxyColors.PureWhite else PicxyColors.SubtleBorder, CircleShape)
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
-                if (hapticsOn) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                onCheckedChange(!checked)
-            },
-        contentAlignment = Alignment.CenterStart
-    ) {
-        Box(modifier = Modifier.offset(x = off).size(22.dp).clip(CircleShape).background(thumb))
-    }
+    GlassToggle(
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        hapticsEnabled = LocalMusicHaptics.current
+    )
 }
 
 @Composable
