@@ -102,9 +102,9 @@ jobs:
       - name: Prepare Release Artifacts
         run: |
           mkdir -p release-apks
-          cp app/build/outputs/apk/release/app-release.apk release-apks/PICXY-Music-v1.1.0-release.apk
-          cp app/build/outputs/apk/debug/app-debug.apk release-apks/PICXY-Music-v1.1.0-debug.apk
-          cp app/build/outputs/bundle/release/app-release.aab release-apks/PICXY-Music-v1.1.0.aab
+          cp app/build/outputs/apk/release/app-release.apk release-apks/PICXY-Music-v1.2.0-release.apk
+          cp app/build/outputs/apk/debug/app-debug.apk release-apks/PICXY-Music-v1.2.0-debug.apk
+          cp app/build/outputs/bundle/release/app-release.aab release-apks/PICXY-Music-v1.2.0.aab
 
       - name: Checksums (SHA-256)
         run: |
@@ -115,16 +115,16 @@ jobs:
       - name: Upload APK Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: PICXY-Music-v1.1.0-APKs
+          name: PICXY-Music-v1.2.0-APKs
           path: release-apks/
 
-      - name: Publish GitHub Release v1.1.0
+      - name: Publish GitHub Release v1.2.0
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0
-          name: "PICXY Music v1.1.0 — Minimalist Native Media3 Music Player (PICXY Suite)"
+          tag_name: v1.2.0
+          name: "PICXY Music v1.2.0 — Minimalist Native Media3 Music Player (PICXY Suite)"
           body: |
-            ## PICXY Music v1.1.0 (PICXY Suite · Media)
+            ## PICXY Music v1.2.0 (PICXY Suite · Media)
             - **Liquid Glass Retheme (PICXY Suite)**: New Liquid Glass design language ([Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)) + new PICXY color palette (`#080808` → `#F4F4F0`).
             - 100% Native Android (Kotlin + Jetpack Compose + AndroidX **Media3 ExoPlayer & MediaSessionService**)
             - Pure OLED Black & White Minimalist UI + Bundled Inter Typography + 100% Tabler Icons
@@ -133,11 +133,11 @@ jobs:
             - Real **5-Band Hardware Equalizer** + **Bass Boost** + Studio Presets
             - **Sleep Timer** (`15m–60m / End of Track`), Live Queue Manager, Monochrome Art Mode & Full Settings
 
-            **Install:** Download `PICXY-Music-v1.1.0-release.apk` (signed & R8 minified).
+            **Install:** Download `PICXY-Music-v1.2.0-release.apk` (signed & R8 minified).
           files: |
-            release-apks/PICXY-Music-v1.1.0-release.apk
-            release-apks/PICXY-Music-v1.1.0-debug.apk
-            release-apks/PICXY-Music-v1.1.0.aab
+            release-apks/PICXY-Music-v1.2.0-release.apk
+            release-apks/PICXY-Music-v1.2.0-debug.apk
+            release-apks/PICXY-Music-v1.2.0.aab
             release-apks/SHA256SUMS.txt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
